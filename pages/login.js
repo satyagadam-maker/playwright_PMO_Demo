@@ -24,6 +24,9 @@ exports.LoginPage = class LoginPage {
         await this.page.goto('https://the-internet.herokuapp.com/login');
     }
     async login(username, password) {
+        if (!username || !password) {
+            throw new Error('Username and password are required for login.');
+        }
         await this.enterUsername(username);
         await this.enterPassword(password);
         await this.clickLoginButton();
